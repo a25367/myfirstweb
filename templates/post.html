@@ -1,0 +1,13 @@
+<!--post.html-->
+{% extends 'base.html'%} <!--繼承自base.html, 且<html></html>等的共用標籤不需要了, 因已經在base.html中了-->
+{% load markdown_extras %}
+{%block title%} {{post.title}} -文學天地 {% endblock%}
+{%block headmessage%}
+    <h3 style='font-family: 微軟正黑體;'>{{post.title}}</h3>
+    <h4 style='font-family: 微軟正黑體;font-size: 12pt'>{{post.author}}</h4>
+{%endblock %}
+{%block content%}
+    <p style='font-family: 微軟正黑體;font-size: 12pt;letter-spacing: 2pt;'>
+        {{post.body | convert_markdown | safe}}</a>
+    </p>
+{%endblock %}

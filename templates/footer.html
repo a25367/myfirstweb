@@ -1,0 +1,8 @@
+<!--footer.html-->
+{%block footer%}
+    {%if now %} <!--用來判斷now是否已有指定內容,index.html(首頁)有設定顯示現在時刻、post.html(單篇內容)則無-->
+    <p style='font-family: 微軟正黑體;'>現在時刻:{{now}}</p>
+    {%else %}
+    <p style='font-family: 微軟正黑體;'>本文內容取自網路 如有侵權請來信通知下架...</p>
+    {%endif %}
+{%endblock %}

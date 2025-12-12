@@ -14,9 +14,15 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.contrib import admin
+
 from django.urls import path
+from django.contrib import admin
+from firstapp.views import homepage, showpost
 
 urlpatterns = [
-    path('admin/', admin.site.urls),
+    path("", homepage),
+    path(
+        "post/<slug:slug>/", showpost
+    ),  # 把所有post/開頭的網址後面的字串都找出來,當作是第二個參數傳遞給showpost函式
+    path("admin/", admin.site.urls),
 ]

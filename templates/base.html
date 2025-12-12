@@ -1,0 +1,50 @@
+<!--base.html-->
+<!DOCTYPE>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>
+        {% block title %}{% endblock %} <!--使用block指令加上block名稱, 就是index.html要填入內容位置-->
+    </title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+</head>
+<body>
+    <div class="container-fluid"> <!--開始使用<div class>-->
+        {% include 'header.html' %} <!--使用include指令引入其他html-->
+        <div class="row"> <!--開始使用<div class="row"設定列-->
+            <div class="col-sm-3 col-md-3"> <!--左側邊欄佔用3列3欄-->
+                <div class="card">
+                    <div class="card-header">
+                        <h3>Menu</h3>
+                    </div>
+                    <div class="card-body">
+                        <div class='list-group'>
+            <a href='/' class='list-group-item'>HOME</a> <!--因為此處已經設計回首頁的HOME鍵, post.html中的"回首頁"區塊可以刪除-->
+            <a href='https://google.com/news' class='list-group-item'>即時新聞</a>
+            <a href='https://youtube.com' class='list-group-item'>Youtube</a>            
+                        </div>                        
+                    </div>
+                    <div class="card-footer">
+                        <a href="https://info.flagcounter.com/M4Yy"><img src="https://s01.flagcounter.com/countxl/M4Yy/bg_FFFEED/txt_000000/border_417DCC/columns_3/maxflags_20/viewers_0/labels_1/pageviews_1/flags_0/percent_0/" alt="Flag Counter" border="0"></a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-sm-9 col-md-9"><!--右側內容佔用9列9欄-->
+                <div class="card">
+                    <div class="card-header">
+                        {% block headmessage %} {% endblock %}
+                    </div>
+                    <div class="card-body">
+                        {% block content %} {% endblock %} <!--使用block指令加上block名稱, 就是index.html要填入內容位置-->
+                    </div>
+                    <div class="card-footer">
+                         {% include 'footer.html'%} <!--使用include指令引入其他html-->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+</body>
+</html>
